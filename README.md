@@ -177,4 +177,6 @@ The rules come from 153 public sources (papers, field guides, experiments, datas
 <div align="center">
 <br>
 <img src=".claude-plugin/icon.png" width="44" alt="">
+<br>
+<sub>Built by <a href="https://github.com/anishh15">Anish Laddha</a></sub>
 </div>
