@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check versions match the tag
+        run: |
+          tag="$GITHUB_REF_NAME"
+          plugin="v$(jq -r .version .claude-plugin/plugin.json)"
+          skill="v$(sed -n 's/^  version: "\(.*\)"$/\1/p' skills/humanizer/SKILL.md)"
+          [ "$plugin" = "$tag" ] || { echo "::error::plugin.json is $plugin, tag is $tag"; exit 1; }
+          [ "$skill" = "$tag" ] || { echo "::error::SKILL.md is $skill, tag is $tag"; exit 1; }
+
+      - name: Build skill zip
+        run: cd skills && zip -r ../humanizer.zip humanizer -x '*.DS_Store'
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" humanizer.zip --title "$GITHUB_REF_NAME" --generate-notes --verify-tag

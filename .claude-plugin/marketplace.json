@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "anishh15-humanizer",
+  "description": "Humanizer: rewrites Claude-written prose so it reads human, without changing the facts.",
+  "owner": { "name": "Anish Laddha", "url": "https://github.com/anishh15" },
+  "plugins": [
+    {
+      "name": "humanizer",
+      "source": "./",
+      "description": "Rewrites Claude-written prose so it reads as if a careful person wrote it, without changing what it says.",
+      "category": "writing",
+      "tags": ["writing", "editing", "humanize", "claude", "prose"]
+    }
+  ]
+}

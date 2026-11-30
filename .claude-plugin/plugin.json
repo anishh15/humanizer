@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "humanizer",
+  "displayName": "Humanizer",
+  "version": "1.1.0",
+  "description": "Rewrites Claude-written prose so it reads as if a careful person wrote it, without changing what it says.",
+  "author": { "name": "Anish Laddha", "url": "https://github.com/anishh15" },
+  "homepage": "https://github.com/anishh15/humanizer",
+  "repository": "https://github.com/anishh15/humanizer",
+  "license": "MIT",
+  "keywords": ["writing", "editing", "humanize", "claude", "prose", "ai-writing"]
+}
